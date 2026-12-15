@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""EPG Cleaner & Schedule Repair 1.0.2.999: MpeIndex-Template (TV-Server-Plugin)."""
+"""EPG Cleaner & Schedule Repair 1.0.3.999: MpeIndex-Template (TV-Server-Plugin)."""
 from __future__ import annotations
 
 import copy
@@ -33,7 +33,7 @@ ET.SubElement(dep, "Id")
 version(ET.SubElement(dep, "MinVersion"), 1, 4, 0, 0)
 version(ET.SubElement(dep, "MaxVersion"), 1, 999, 999, 999)
 ET.SubElement(dep, "WarnOnly").text = "true"
-ET.SubElement(dep, "Message").text = "EPG Cleaner & Schedule Repair 1.0.2.999 targets MediaPortal 1.39 TV Server. Other releases are unverified."
+ET.SubElement(dep, "Message").text = "EPG Cleaner & Schedule Repair 1.0.3.999 targets MediaPortal 1.39 TV Server. Other releases are unverified."
 ET.SubElement(dep, "Name").text = "MediaPortal"
 ET.SubElement(dep, "Condition").text = "None"
 
@@ -59,7 +59,7 @@ ET.SubElement(general, "ExtensionDescription").text = (
     "(EpgCleaner_KeepDays, EpgCleaner_RepairSchedules, EpgCleaner_RepairOrphanPrograms). "
     "Clean-room rebuild for MediaPortal 1.39 of EPG Cleaner & Schedule Repair (hurley).")
 ET.SubElement(general, "VersionDescription").text = (
-    "1.0.2.999: clean-room rebuild for MediaPortal 1.39 TV Server (the original 1.0.2.0 has no public source). "
+    "1.0.3.999: clean-room rebuild for MediaPortal 1.39 TV Server (the original 1.0.2.0 has no public source). "
     "ITvServerPlugin (MasterOnly), SetupTv.SectionSettings section, AnyCPU, .NET 4.7.2. Verified in the TV Server "
     "plugin test host (TvServerHost) against the 1.39 TV Server libraries and a cloned TV Server database: "
     "the ImportEpgPrograms event ran the cleanup (deleted old EPG rows and an orphan schedule; future rows kept, "

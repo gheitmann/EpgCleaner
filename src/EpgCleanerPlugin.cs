@@ -47,7 +47,7 @@ namespace EpgCleaner
 
     public string Version
     {
-      get { return "1.0.2.999"; }
+      get { return "1.0.3.999"; }
     }
 
     public string Author

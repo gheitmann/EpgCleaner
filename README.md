@@ -14,8 +14,8 @@ Repair" 1.0.2.0 (hurley, 2016; no public source) for MediaPortal 1.39.
 
 | Item | Value |
 |---|---|
-| Version | **1.0.2.999** |
-| Package | `dist/EpgCleaner-1.0.2.999-MP139.mpe1` - 1 payload file, 7.891 B, SHA-256 `ac7e64c277cbca17db24f6e041c47d0723da7472fefe43f18818dd9971344f0f` |
+| Version | **1.0.3.999** |
+| Package | `dist/EpgCleaner-1.0.3.999-MP139.mpe1` - 1 payload file, 7.949 B, SHA-256 `e74c450c15d4aa7987d69099e6c09dd8df9b6dd477d75498f414e8c6254751db` |
 | Plugin | `%TvServerPlugins%\EpgCleaner.dll` - AnyCPU, 12.288 B, .NET Framework 4.7.2 (contains plugin + SetupTV section) |
 
 ## Settings
@@ -60,3 +60,17 @@ winforms UI is not exercised by the headless host) and a run inside the real
 TV Server service (production instance is not touched).
 
 Origin: see `NOTICE.md`.
+
+## Real TV Server verification (1.39 x64, 1.0.3.999)
+
+Bug found in the real service: without the assembly attribute `CompatibleVersion` the TV Server
+PluginLoader rejects the plugin (`is incompatible with the current tvserver version`, because the
+default designed-for version 1.0.0.0 is lower than the TVE subsystem 1.1.6.27644). Fixed with
+`[assembly: CompatibleVersion("1.39.0.0", "1.1.8.0")]`.
+
+| Check | Result |
+|---|---|
+| TVService x64 v1.39.0.0 | `PluginManager: Loaded EPG Cleaner & Schedule Repair version:1.0.3.999`; `Plugin: EPG Cleaner & Schedule Repair started` |
+| Plugin log | `EpgCleaner 1.0.3.999 started, event hook registered`; on service stop `EpgCleaner stopped` |
+| Service stop | clean (STOPPED within 0.1 s, no hang) |
+| Later realisation | replaced the pre-packaged 1.0.2.999 DLL in `%TvServerPlugins%`; production Plugins folder and MpTvDb restored afterwards |

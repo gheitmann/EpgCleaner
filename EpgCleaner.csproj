@@ -23,6 +23,10 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Common.Utils">
+      <HintPath>C:/OpenCode/runtime-tv-server/bin/Common.Utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="PluginBase">
       <HintPath>C:\OpenCode\runtime-tv-server\bin\PluginBase.dll</HintPath>
     </Reference>
